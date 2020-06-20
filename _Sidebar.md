@@ -1,9 +1,10 @@
 # [메인 페이지](https://github.com/HONGDAE-OBJECT/OOP/wiki)
 
 # 0주차
-#### [소개](소개)	
-#### [오프라인모임 질문](오프라인모임질문)	
-#### [마크다운 샘플](마크다운샘플) 	
+#### [소개](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/%EC%86%8C%EA%B0%9C)	
+#### [오프라인모임 질문](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%EB%AA%A8%EC%9E%84%EC%A7%88%EB%AC%B8)	
+#### [마크다운 샘플](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA//wiki/%EA%B2%B0%EC%A0%9C%EB%82%B4%EC%97%AD) 	
+
 
 # 1주차
 #### 
