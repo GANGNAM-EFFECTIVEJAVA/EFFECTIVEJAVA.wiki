@@ -1,4 +1,4 @@
-# [메인 페이지](https://github.com/HONGDAE-OBJECT/OOP/wiki)
+# [메인 페이지](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki)
 
 # 0주차
 #### [소개](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/%EC%86%8C%EA%B0%9C)	
