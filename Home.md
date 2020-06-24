@@ -9,7 +9,7 @@
 * [[아이템 01] @김유철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/1주차/1)
 * [[아이템 02] @서정호](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/1주차/2)
 * [[아이템 03] @고광표](https://github.com//GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/1주차/3)
-* [[아이템 04] @심은진](https://github.com//GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/1주차/4)
+* [[아이템 04] @심은지](https://github.com//GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/1주차/4)
 * [[아이템 05] @한윤영](https://github.com//GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/1주차/5)
 * [[아이템 06] @오성록](https://github.com//GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/1주차/6)
 
