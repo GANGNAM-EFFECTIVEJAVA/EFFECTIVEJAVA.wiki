@@ -7,6 +7,8 @@
 
 
 # 1주차
+[01](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item1) [02](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item2) [03](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item3) [04](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item4) [05](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item5) [06](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item6)
+
 #### [아이템 01](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item1)
 #### [아이템 02](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item2)
 #### [아이템 03](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item3)
