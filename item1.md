@@ -146,7 +146,7 @@ Boolean.valueOf(Boolean.FALSE)
 
 - 상속을 하려면 public이나 protected 생성자가 필요하니 정적 팩터리 메서드만 제공하면 하위 클래스를 만들 수 없다. 
 - 정적 팩터리 메서드는 프로그래머가 찾기 어렵다.
-  - 생성자처럼 API설명에 명확히 드러나지 않으니, 사용자는 정적 팩터리 메서드 방식 클래스를 인스턴스화할 방법을 알아내야 한다.
+  - 생성자처럼 API설명에 명확히 드러나지 않으니, 사용자는 정적 팩터리 메서드 방식 클래스를 인스턴스화할 방법을 알아내야 한다. [생성자docs예제](https://docs.oracle.com/javase/7/docs/api/java/lang/String.html), [정팩메docs예제](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html), [의견](https://www.baeldung.com/java-constructors-vs-static-factory-methods)
 
 ## 요약
 
