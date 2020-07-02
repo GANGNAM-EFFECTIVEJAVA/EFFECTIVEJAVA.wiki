@@ -5,6 +5,7 @@
 #### [오프라인모임 질문](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%EB%AA%A8%EC%9E%84%EC%A7%88%EB%AC%B8)	
 #### [마크다운 샘플](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/%EB%A7%88%ED%81%AC%EB%8B%A4%EC%9A%B4%EC%83%98%ED%94%8C) 	
 
+#### [질문](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/0702%EC%A7%88%EB%AC%B8) 	
 
 # 1주차
 [01](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item1) 
