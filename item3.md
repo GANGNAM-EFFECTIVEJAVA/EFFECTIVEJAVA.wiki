@@ -8,7 +8,19 @@
 - Mock 객체를 만들 수 없으므로 테스트가 어렵다는 단점이 있다.
 
 ## 싱글턴을 만드는 첫 번째 방법 - public static final 필드 방식의 싱글턴
-![코드3-1](file:///Users/a1101357/Desktop/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202020-07-02%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%205.57.38.png)
+```java
+public class Elvis {
+    public static final Elvis INSTANCE = new Elvis();
+    private Elvis() {...}
+    
+    public void leaveTheBuilding() {...}
+}
+```
+```java
+Elvis el = new Elvis(); // 불가능
+Elvis el = Elvis.INSTANCE; //가능
+Elvis el2 = Elvis.INSTANCE; // 가능
+```
 - private 생성자를 통해 객체를 생성한다.
     - public / protected 생성자가 없기 때문에 상속이 불가하고 따라서 시스템 내에 이 클래스의 객체는 하나 뿐임을 보장할 수 있다.
 - 장점
@@ -17,10 +29,35 @@
 - 하지만, 구멍이 있다.
     - 리플렉션 API 의 AccessibleObject.setAccessible 메서드를 사용해 private 생성자를 호출할 수 있다.
     - 이러한 단점을 해결하려면 생성자를 수정하여 두 번째 객체가 생성되려 할 때 예외를 던지면 된다.<br/>
-![123](file:///Users/a1101357/Desktop/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202020-07-02%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%205.57.38.png1)
+```java
+public class Elvis {
+    public static final Elvis INSTANCE = new Elvis();
+    
+    static int count = 0;
+    
+    private Elvis() {
+        count++;
+        if(count>1) {
+            throw new ...
+        }
+    }
+}
+
+```
 
 ## 싱글턴을 만드는 두 번째 방법 - 정적 팩터리 메서드를 public static 멤버로 제공한다.<br/>
-![123](file:///Users/a1101357/Desktop/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202020-07-02%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%205.57.38.png)
+```java
+public class Elvis {
+    public static final Elvis INSTANCE = new Elvis();
+
+    private Elvis() {...}
+    
+    public static Elvis getInstance() {return INSTANCE;}
+    
+    public void leaveTheBuilding() {...}
+}
+Elvis el = Elvis.getInstance();
+```
 - public 정적 메서드인 getInstance 를 통해 항상 같은 인스턴스를 반환받을 수 있다.
 - 장점
     - API를 바꾸지 않고도 싱글턴이 아니게 변경할 수 있다.
@@ -33,11 +70,24 @@
     - 모든 인스턴스 필드를 transient로 선언
     - readResolve 메서드를 제공한다.
 - 위와 같은 방법을 사용하면 직렬화 → 역직렬화를 했을 때 새로운 인스턴스가 생성되는 것을 막을 수 있다.<br/>
-![123](file:///Users/a1101357/Desktop/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202020-07-02%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%205.57.38.png)
+```java
+private static final transient Elvis INSTANCE = new Elvis();
 
+private Object readResolve() {
+    return INSTANCE;
+}
+```
 
 ## 싱글턴을 만드는 세 번째 방법 - 원소가 하나인 열거 타입 ( enum )<br/>
-![123](file:///Users/a1101357/Desktop/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202020-07-02%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%205.57.38.png)
+```java
+public enum  Elvis {
+    INSTANCE; //인스턴스는 하나만 만 들 수 있음
+    
+    public String getName() {
+        return "sunyoung"
+    }
+}
+```
 - 장점
     - public 필드 방식과 비슷하지만 더 간결하다.
     - 위 두 방식과 달리 추가 노력 없이 직렬화할 수 있다.
