@@ -3,6 +3,7 @@
 코드 5-1 정적 유틸리티를잘못 사용한 예 - 유연하지 않고 테스트하기 어렵다.
 
 public classs SpellChecker {
+
     private static final Lexicon dictionary = ...;
 
     private SpellCheck() {} // 객체 생성 방지
