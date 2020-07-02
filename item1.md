@@ -130,7 +130,7 @@ Boolean.valueOf(Boolean.FALSE)
 
 클래스에서 만들어 줄 객체의 클래스를 선택하는 유연함이 있다. 리턴 타입의 하위 타입의 인스턴스를 만들어줘도 되니까, 리턴 타입은 인터페이스로 지정하고 그 인터페이스의 구현체는 API로 노출 시키지 않지만 그 구현체의 인스턴스를 만들어 줄 수 있다는 말이다. `java.util.Collections`가 그 예에 해당한다. [자바8구현체](https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html)  [컬렉션 예제.](https://www.javatpoint.com/collections-in-java)
 
-`java.util.Collections`는 45개에 달하는 인터페이스의 구현체의 인스턴스를 제공하지만 그 구현체들은 전부 non-public이다. 즉 인터페이스 뒤에 감쳐줘 있고 그럼으로서 public으로 제공해야 할 API를 줄였을 뿐 아니라 개념적인 무게(conceptual weight)까지 줄일 수 있었다. [다이어그램1](https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html) [다이어그램2](http://www.falkhausen.de/Java-8/java.util/Collection-Hierarchy.html)
+`java.util.Collections`는 45개에 달하는 인터페이스의 구현체의 인스턴스를 제공하지만 그 구현체들은 전부 non-public이다. 즉 인터페이스 뒤에 감쳐줘 있고 그럼으로서 public으로 제공해야 할 API를 줄였을 뿐 아니라 개념적인 무게(conceptual weight)까지 줄일 수 있었다. [다이어그램1](https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html) [다이어그램2](http://www.falkhausen.de/Java-8/java.util/Collection-Hierarchy.html) [링크](https://www.baeldung.com/java-constructors-vs-static-factory-methods)
 
 ### 장점 4. 입력 매개변수에 따라 매번 다른 클래스의 객체를 반환할 수 있다.
 
