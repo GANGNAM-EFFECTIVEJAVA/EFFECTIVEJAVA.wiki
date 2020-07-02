@@ -1,9 +1,9 @@
 
 ## 0주차 들어가기 
 * [스터디 진행 방식](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/소개)
-* [질문](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/오프라인모임질문)
 * [마크다운 샘플](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/마크다운샘플)
 * [결제내역](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA//wiki/결제내역)
+* [질문](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/오프라인모임질문)
 
 ## 1주차
 * [[아이템 01] @김유철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item1)
