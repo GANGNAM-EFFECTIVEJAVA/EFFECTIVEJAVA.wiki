@@ -21,12 +21,13 @@
 * [[아이템 13-14] @고광표](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item13-14)
 
 ## 3주차
-* [[아이템 15-16] @심은지](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item15-16)
-* [[아이템 17-18] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item17-18)
-* [[아이템 19-20] @안희진](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item19-20)
+* [[아이템 15] @심은지](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item15)
+* [[아이템 16-17] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item16-17)
+* [[아이템 18] @김유철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item18)
+* [[아이템 19] @서정호](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item19)
+* [[아이템 20] @고광표](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item20)
 
 ## 4주차
-* [[아이템 21-22] @김유철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item21-22)
 
 ## 5주차
 
