@@ -159,7 +159,7 @@ public class ForwardingSet<E> implements Set<E> {
 }
 ```
 
- 이러한 구조는 기존 클래스에 새로운 기능을 덧씌운다는 뜻에서 데코레이터 패턴이라고 부릅니다.
+ 이러한 구조는 기존 클래스에 새로운 기능을 덧씌운다는 뜻에서 **데코레이터 패턴**이라고 부릅니다.
 
 ## 데코레이터 패턴도 확인해보자. - 도형
 [링크](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm)
