@@ -16,9 +16,9 @@ class Car extends Automobile { // Car is an Automobile, so Car class extends Aut
 }
 ```
 
-[상속의 위험성](http://redutan.github.io/2018/04/21/dangers-of-inheritance)
-[상속-구성 차이](https://stackoverflow.com/questions/2399544/difference-between-inheritance-and-composition)
-[참고](https://smjeon.dev/etc/composite-extends/)
+[상속의 위험성](http://redutan.github.io/2018/04/21/dangers-of-inheritance) <br />
+[상속-구성 차이](https://stackoverflow.com/questions/2399544/difference-between-inheritance-and-composition)<br />
+[참고](https://smjeon.dev/etc/composite-extends/) <br />
 [전략 패턴](https://devfon.tistory.com/57)
 
 책 예시
