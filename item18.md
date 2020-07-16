@@ -194,6 +194,16 @@ public class RedShapeDecorator extends ShapeDecorator{ //실질적인 장식 인
         super(shape);
     }
 
+    private void setRedBorder(Shape decoratedShape){
+        System.out.println("Border Color: Red");
+    } 
+
+   @Override
+   public void draw() {
+      shape.draw();	       
+      setRedBorder(decoratedShape);
+   }
+
     public static void main(String[] args) {
         Shape redShapeDecorator1 = new RedShapeDecorator(new Circle());
         Shape redShapeDecorator2 = new RedShapeDecorator(new Square());
@@ -201,10 +211,6 @@ public class RedShapeDecorator extends ShapeDecorator{ //실질적인 장식 인
         redShapeDecorator1.draw();
         redShapeDecorator2.draw();
     }
-
-    private void setRedBorder(Shape decoratedShape){
-        System.out.println("Border Color: Red");
-    } 
 }
 ```
 ## 또다른 데코레이터 패턴 - 커피집
