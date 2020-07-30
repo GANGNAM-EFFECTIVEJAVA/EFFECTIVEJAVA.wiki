@@ -46,6 +46,7 @@
 * [[아이템 40-42] @고광표](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
 * [[아이템 43-44] @심승철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
 * @고광표 전주 추가 발표
+* [[아이템 25-26] @서정호](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item25-26)
 
 ## 7주차
 
