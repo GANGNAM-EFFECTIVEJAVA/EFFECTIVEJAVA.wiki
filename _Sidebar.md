@@ -32,8 +32,11 @@
 #### 
 
 # 5주차
-#### 
-#### 
+[37-38](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item37-38) 
+[39](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item39)
+[40-42](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item40-42)
+[43-44](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item43-44)
+
 
 # 6주차
 #### 
