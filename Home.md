@@ -41,11 +41,11 @@
 * [[아이템 35-36] @이세라](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item35-36)
 
 ## 6주차
-[[아이템 37-38] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item37)
-[[아이템 39] @김유철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
-[[아이템 40-42] @고광표](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
-[[아이템 43-44] @심승철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
-@고광표 전주 추가 발표
+* [[아이템 37-38] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item37)
+* [[아이템 39] @김유철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
+* [[아이템 40-42] @고광표](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
+* [[아이템 43-44] @심승철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item)
+* @고광표 전주 추가 발표
 
 ## 7주차
 
