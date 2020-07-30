@@ -30,7 +30,6 @@
 ## 4주차
 * [[아이템 21-22] @심승철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item21-22)
 * [[아이템 23-24] @서정호](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item23-24)
-* [[아이템 25-26] @심은지](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item25-26)
 * [[아이템 27-28] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item27-28)
 
 ## 5주차
