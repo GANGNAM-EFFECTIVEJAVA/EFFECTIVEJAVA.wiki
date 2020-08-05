@@ -57,6 +57,7 @@ public @interface PrintAnnotation{
     int number() default 15;
 }
 ```
+![image](https://user-images.githubusercontent.com/49010295/89403004-a7c1af80-d752-11ea-82b9-19ae6478d627.png)
 
 ### 명명방식 문제점
 
