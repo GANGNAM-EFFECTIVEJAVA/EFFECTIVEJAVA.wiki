@@ -38,16 +38,34 @@ public @interface Test {
 ```java
 @Retention(RetentionPolicy.RUNTIME) // @Test가 런타임에도 유지되어야 한다 = 컴파일 이후에도 JVM에 의해 참조가 가능
 @Target(ElementType.METHOD) // @Test가 받드시 메서드 선언에서만 사용. 클래스나 필드 선언 x
-//TYPE : 클래스, 인터페이스, 열거 타입에 적용
-//ANNOTATION_TYPE : 어노테이션에 적용
-//FIELD : 필드에 적용
-//CONSTRUCTOR: 생성자에 적용
-//METHOD: 메서드에 적용
-//LOCAL_VARIABLE: 로컬 변수에 사용
-//PACKAGE: 패키지에 사용
 ```
-[@Target](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/ElementType.html#METHOD)
+**@Retention**
+- 어노테이션 유지 정책(SOURCE, CLASS, RUNTIME - 소스상에서만/바이트코드까지/리플렉션을 이용해 런타임도). 런타임 많이 쓴다.
+- 리플렉션: 런타임에 클래스의 메타정보 읽는 기능
 
+**@Target 설명**
+- TYPE : 클래스, 인터페이스, 열거 타입에 적용
+- ANNOTATION_TYPE : 어노테이션에 적용
+- FIELD : 필드에 적용
+- CONSTRUCTOR: 생성자에 적용
+- METHOD: 메서드에 적용
+- LOCAL_VARIABLE: 로컬 변수에 사용
+- PACKAGE: 패키지에 사용
+
+[@Target - 복수 가능](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/ElementType.html#METHOD)
+
+```java
+@Service
+public class MemberService implements IMemberService {
+	
+	@Autowired
+	MemberDao dao;
+
+	@Override
+	public void memberRegister(...){...}
+}
+
+```
 
 > 주석에 매개변수 없는 정적 메서드 전용
 >
