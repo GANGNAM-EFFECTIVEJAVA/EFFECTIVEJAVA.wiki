@@ -2,11 +2,11 @@
 
 ### 명명방식 문제점
 
-1 tsetSafetyOverride -> 오타 때문에 JUnit3은 무시 -> 실패, 통과 여부 모름.
-2 메서드가 아닌 클래스 TestSafetyMechanisms은 JUnit에서 관심이 없다.
-3 프로그램 요소를 매개변수로 전달할 마땅한 방법이 없다. 뭔말?
+1 tsetSafetyOverride -> 오타 때문에 JUnit3은 무시 -> 실패, 통과 여부 모름. <br />
+2 메서드가 아닌 클래스 TestSafetyMechanisms은 JUnit에서 관심이 없다. <br />
+3 프로그램 요소를 매개변수로 전달할 마땅한 방법이 없다. 뭔말?  <br />
 
-JUnit4에서 모든 문제를 해결 -> 애너테이션이 등장
+JUnit4에서 모든 문제를 해결 -> 애너테이션이 등장 
 
 애너테이션 동작 방식을 보여주고자 직접 제작한 작은 테스트 프레임워크 사용할 것이다.
 
