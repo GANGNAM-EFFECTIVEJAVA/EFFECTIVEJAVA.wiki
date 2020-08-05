@@ -12,6 +12,52 @@
   - (예, 객체가 애플리이션 내부에서 해야할 역할을 정의(서블릿, 컨트롤러 등))
 - 정의>사용>실행
 
+```java
+public class PrintAnnotationExample {
+    public static void main(String[] args) throws InvocationTargetException, IllegalAccessException {
+        Method[] declaredMethods = Service.class.getDeclaredMethods();
+        for(Method m : declaredMethods){
+            if(m.isAnnotationPresent(PrintAnnotation.class)) {
+                PrintAnnotation printAnnotation = m.getAnnotation(PrintAnnotation.class);
+                System.out.println("메서드명: "+m.getName());
+                System.out.println("value: "+printAnnotation.value());
+                System.out.println("number: "+printAnnotation.number());
+
+                for( int i=0 ; i<printAnnotation.number() ; i++ ){
+                    System.out.print(printAnnotation.value());
+                }
+                System.out.println();
+                m.invoke(new Service());// Service service = new Service; service.m1();
+                System.out.println();
+                System.out.println();
+            }
+        }
+    }
+}
+----------------------------------------
+public class Service {
+    @PrintAnnotation
+    public void m1(){
+        System.out.println("실행중1");
+    }
+    @PrintAnnotation(value="*")
+    public void m2(){
+        System.out.println("실행중2");
+    }
+    @PrintAnnotation(value="#",number=20)
+    public void m3(){
+        System.out.println("실행중3");
+    }
+}
+----------------------------------------
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface PrintAnnotation{
+    String value() default "-";
+    int number() default 15;
+}
+```
+
 ### 명명방식 문제점
 
 1 tsetSafetyOverride -> 오타 때문에 JUnit3은 무시 -> 실패, 통과 여부 모름. [링크](https://jhouse0317.tistory.com/entry/JUnit3-example) <br /> 
@@ -74,51 +120,6 @@ public class MemberService implements IMemberService {
 > 주석에 매개변수 없는 정적 메서드 전용
 >
 > javax.annotation.processing API 문서를 참조하여 적절한 애너테이션 처리기를 통해 구현해야 한다.
-```java
-public class PrintAnnotationExample {
-    public static void main(String[] args) throws InvocationTargetException, IllegalAccessException {
-        Method[] declaredMethods = Service.class.getDeclaredMethods();
-        for(Method m : declaredMethods){
-            if(m.isAnnotationPresent(PrintAnnotation.class)) {
-                PrintAnnotation printAnnotation = m.getAnnotation(PrintAnnotation.class);
-                System.out.println("메서드명: "+m.getName());
-                System.out.println("value: "+printAnnotation.value());
-                System.out.println("number: "+printAnnotation.number());
-
-                for( int i=0 ; i<printAnnotation.number() ; i++ ){
-                    System.out.print(printAnnotation.value());
-                }
-                System.out.println();
-                m.invoke(new Service());// Service service = new Service; service.m1();
-                System.out.println();
-                System.out.println();
-            }
-        }
-    }
-}
-----------------------------------------
-public class Service {
-    @PrintAnnotation
-    public void m1(){
-        System.out.println("실행중1");
-    }
-    @PrintAnnotation(value="*")
-    public void m2(){
-        System.out.println("실행중2");
-    }
-    @PrintAnnotation(value="#",number=20)
-    public void m3(){
-        System.out.println("실행중3");
-    }
-}
-----------------------------------------
-@Target(ElementType.METHOD)
-@Retention(RetentionPolicy.RUNTIME)
-public @interface PrintAnnotation{
-    String value() default "-";
-    int number() default 15;
-}
-```
 
 
 이제 @Test 애너테이션을 적용해보자. <br />
