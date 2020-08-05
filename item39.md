@@ -106,7 +106,8 @@ public class RunTests {
         int tests = 0;
         int passed = 0;
         Class<?> testClass = Class.forName(args[0]);
-        for (Method m : testClass.getDeclaredMethods()) { // Sample 안에 메서드들
+        // getDeclared~는 Method[] Field[] Constructors[]이 넘어온다.
+        for (Method m : testClass.getDeclaredMethods()) { // Sample 안에 메서드들. getFields() / getConstructors()도 있다.
             // 실행할 메서드를 찾는다. 즉, @Test가 Sample에 적용되어 있는지 알아낸다.
             if (m.isAnnotationPresent(Test.class)) { 
                 tests++;
@@ -176,8 +177,9 @@ public class Sample2 {
 메인에 추가할 사항
 
 ```java
+// getAnnotation : 지정한 어노테이션이 적용되어 있으면 어노테이션을 리턴하고 아니면 null 리턴. 적용된 @이 몇개인지 모르니 사용.
 Class<? extends Throwable> excType =
-    m.getAnnotation(ExceptionTest.class).value();
+    m.getAnnotation(ExceptionTest.class).value(); 
 if (excType.isInstance(exc)) {
     passed++;
 ```
