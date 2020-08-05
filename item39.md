@@ -158,7 +158,7 @@ public class RunTests {
             if (m.isAnnotationPresent(Test.class)) { 
                 tests++;
                 try {
-                    m.invoke(null);
+                    m.invoke(null); // Sample sample = new Sample(); sample.m1();과 같은것
                     passed++;
                 } catch (InvocationTargetException wrappedExc) { // 예외 던질 경우
                     Throwable exc = wrappedExc.getCause();  // 원래 예외에 담긴 실패정보를 추출
