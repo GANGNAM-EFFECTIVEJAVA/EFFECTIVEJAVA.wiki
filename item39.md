@@ -57,7 +57,7 @@ public class Sample {
     @Test public static void m7() {   
         throw new RuntimeException("Crash");
     }
-    public static void m8() { } // 이건 그냥 테스트가 아닌 것
+    public static void m8() { } 
 }
 ```
 
