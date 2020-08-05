@@ -70,6 +70,52 @@ public class MemberService implements IMemberService {
 > 주석에 매개변수 없는 정적 메서드 전용
 >
 > javax.annotation.processing API 문서를 참조하여 적절한 애너테이션 처리기를 통해 구현해야 한다.
+```java
+public class PrintAnnotationExample {
+    public static void main(String[] args) throws InvocationTargetException, IllegalAccessException {
+        Method[] declaredMethods = Service.class.getDeclaredMethods();
+        for(Method m : declaredMethods){
+            if(m.isAnnotationPresent(PrintAnnotation.class)) {
+                PrintAnnotation printAnnotation = m.getAnnotation(PrintAnnotation.class);
+                System.out.println("메서드명: "+m.getName());
+                System.out.println("value: "+printAnnotation.value());
+                System.out.println("number: "+printAnnotation.number());
+
+                for( int i=0 ; i<printAnnotation.number() ; i++ ){
+                    System.out.print(printAnnotation.value());
+                }
+                System.out.println();
+                m.invoke(new Service());// Service service = new Service; service.m1();
+                System.out.println();
+                System.out.println();
+            }
+        }
+    }
+}
+----------------------------------------
+public class Service {
+    @PrintAnnotation
+    public void m1(){
+        System.out.println("실행중1");
+    }
+    @PrintAnnotation(value="*")
+    public void m2(){
+        System.out.println("실행중2");
+    }
+    @PrintAnnotation(value="#",number=20)
+    public void m3(){
+        System.out.println("실행중3");
+    }
+}
+----------------------------------------
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface PrintAnnotation{
+    String value() default "-";
+    int number() default 15;
+}
+```
+
 
 이제 @Test 애너테이션을 적용해보자. <br />
 특징, marker 애너테이션 = 아무 매개변수 없이 단순히 대상에 마킹한다는 뜻. <br />
