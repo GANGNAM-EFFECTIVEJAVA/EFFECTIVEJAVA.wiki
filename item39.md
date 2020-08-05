@@ -2,7 +2,7 @@
 
 ### 명명방식 문제점
 
-1 tsetSafetyOverride -> 오타 때문에 JUnit3은 무시 -> 실패, 통과 여부 모름. <br />
+1 tsetSafetyOverride -> 오타 때문에 JUnit3은 무시 -> 실패, 통과 여부 모름. <br /> [링크](https://jhouse0317.tistory.com/entry/JUnit3-example)
 2 메서드가 아닌 클래스 TestSafetyMechanisms은 JUnit에서 관심이 없다. <br />
 3 프로그램 요소를 매개변수로 전달할 마땅한 방법이 없다. 뭔말?  <br />
 
