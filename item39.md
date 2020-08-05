@@ -27,7 +27,7 @@ import java.lang.annotation.*;
  * 테스트 메서드임을 선언하는 애너테이션
  * 매개변수 없는 정적 메서드 전용
  */
-@Retention(RetentionPolicy.RUNTIME)
+@Retention(RetentionPolicy.RUNTIME) // JVM 실행시 감지할 수 있게 해주는 어노테이션
 @Target(ElementType.METHOD)
 public @interface Test {
 }
@@ -80,7 +80,8 @@ public class RunTests {
         int passed = 0;
         Class<?> testClass = Class.forName(args[0]);
         for (Method m : testClass.getDeclaredMethods()) { // Sample 안에 메서드들
-            if (m.isAnnotationPresent(Test.class)) { // 실행할 메서드를 찾는다.
+            // 실행할 메서드를 찾는다. 즉, @Test가 Sample에 적용되어 있는지 알아낸다.
+            if (m.isAnnotationPresent(Test.class)) { 
                 tests++;
                 try {
                     m.invoke(null);
@@ -118,7 +119,7 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface ExceptionTest {
-    Class<? extends Throwable> value(); // 추가 
+    Class<? extends Throwable> value(); // element member 추가 
 }
 ```
 
