@@ -2,7 +2,7 @@
 
 ### 명명방식 문제점
 
-1 tsetSafetyOverride -> 오타 때문에 JUnit3은 무시 -> 실패, 통과 여부 모름. <br /> [링크](https://jhouse0317.tistory.com/entry/JUnit3-example)
+1 tsetSafetyOverride -> 오타 때문에 JUnit3은 무시 -> 실패, 통과 여부 모름. [링크](https://jhouse0317.tistory.com/entry/JUnit3-example) <br /> 
 2 메서드가 아닌 클래스 TestSafetyMechanisms은 JUnit에서 관심이 없다. <br />
 3 프로그램 요소를 매개변수로 전달할 마땅한 방법이 없다. 뭔말?  <br />
 
@@ -28,17 +28,17 @@ public @interface Test {
 메타 애너테이션 - 애너테이션의 애너테이션
 
 ```java
-@Retention(RetentionPolicy.RUNTIME) // @Test가 런타임에도 유지되어야 한다
+@Retention(RetentionPolicy.RUNTIME) // @Test가 런타임에도 유지되어야 한다 = 컴파일 이후에도 JVM에 의해 참조가 가능
 @Target(ElementType.METHOD) // @Test가 받드시 메서드 선언에서만 사용. 클래스나 필드 선언 x
 ```
 
-> 스택오버플로우에 나오면 설명하기 - 주석: 매개변수 없는 정적 메서드 전용
+> 주석에 매개변수 없는 정적 메서드 전용
 >
-> The comment before the Test annotation declaration says, “Use only on parameterless static methods.” It would be nice if the compiler could enforce this, but it can’t, unless you write an annotation processor to do so. For more on this topic, see the documentation for javax.annotation.processing.
+> javax.annotation.processing API 문서를 참조하여 적절한 애너테이션 처리기를 통해 구현해야 한다.
 
-이제 @Test 애너테이션을 적용해보자.
-특징, marker 애너테이션 = 아무 매개변수 없이 단순히 대상에 마킹한다는 뜻
-Test 이름에 오타나 메서드 선언 외의 프로그램 요소에 달면 컴파일러 오류를 내준다.
+이제 @Test 애너테이션을 적용해보자. <br />
+특징, marker 애너테이션 = 아무 매개변수 없이 단순히 대상에 마킹한다는 뜻. <br />
+Test 이름에 오타나 메서드 선언 외의 프로그램 요소에 달면 컴파일러 오류를 내준다.  <br />
 
 문제 - 여기서 성공, 실패, 잘못 사용한 경우를 뽑아내시오.
 
@@ -61,7 +61,7 @@ public class Sample {
 }
 ```
 
-현재 사용된 @Test는 Sample 클래스에 의미적으로 직접 영향을 주진 않고 애너태이션에 관심있는 프로그램에게 추가 정보를 제공할 뿐이다.
+현재 사용된 @Test는 Sample 클래스에 의미적으로 직접 영향을 주진 않고 애너태이션에 관심있는 프로그램에게 추가 정보를 제공할 뿐이다.  <br />
 
 그 이유는 아래를 보자.
 
@@ -97,9 +97,9 @@ public class RunTests {
 
 >>> 인수 넣기 위해 인텔리제이 설정 사진
 
-InvocationTargetException 이외 예외 -> 인스턴스 메서드, 매개변수가 있는 메서드, 호출할 수 없는 메서드에 달았을 경우 생김. 위 Boom, Crash.
+InvocationTargetException 이외 예외 -> 인스턴스 메서드, 매개변수가 있는 메서드, 호출할 수 없는 메서드에 달았을 경우 생김. 위 Boom, Crash.  <br />
 
-특정 예외를 던져야만 성공하는 테스트를 지원하도록 추가해보자. 
+특정 예외를 던져야만 성공하는 테스트를 지원하도록 추가해보자.  
 
 ```java
 // Annotation type with a parameter
@@ -114,7 +114,7 @@ public @interface ExceptionTest {
 }
 ```
 
-Throwable을 확장한 클래스의 객체를 던지는 즉, 모든 예외(와 오류) 타입을 수용한다. ( = 한정적 타입토큰 ) 
+Throwable을 확장한 클래스의 객체를 던지는 즉, 모든 예외(와 오류) 타입을 수용한다. ( = 한정적 타입토큰 )  <br />
 
 [ArithmeticException](https://docs.oracle.com/javase/7/docs/api/java/lang/ArithmeticException.html) devided by zero
 
@@ -197,11 +197,11 @@ public class RunTests {
 }
 ```
 
-m1, m2, m3 결과를 보자
+m1, m2, m3 결과를 보자  <br />
 
-![image-20200801213914577](C:\Users\youwa\AppData\Roaming\Typora\typora-user-images\image-20200801213914577.png)
+>>> 사진  <br />
 
-> 해당 예외의 클래스 파일이 컴파일타임에는 존재했으나 런타임에 존재하지 않을 경우 TypeNotPresentException이 발생할 것이다.
+> 해당 예외의 클래스 파일이 컴파일타임에는 존재했으나 런타임에 존재하지 않을 경우 TypeNotPresentException이 발생할 것이다. 
 
 복수개 예외 매개변수로 사용시. 애너테이션.
 
@@ -262,11 +262,10 @@ public class RunTests {
 
 ```
 
-자바 8에선 여러개 값을 받는 애너테이션을 다른 방식으로도 만들 수 있다. 배열 매개변수 대신 @Repeatable 메타애너테이션 사용하면 된다.
+자바 8에선 여러개 값을 받는 애너테이션을 다른 방식으로도 만들 수 있다. 배열 매개변수 대신 @Repeatable 메타애너테이션 사용하면 된다.  <br />
 
-주의할점은, 
-
- - @Repeatable 반환하는 컨테이너 애너테이션 하나더 정의 후 @Repeatable에 이 컨테이너 애너테이션의 클래스 객체를 매개변수로 전달한다. 
+주의할점은,   <br />
+- @Repeatable 반환하는 컨테이너 애너테이션 하나더 정의 후 @Repeatable에 이 컨테이너 애너테이션의 클래스 객체를 매개변수로 전달한다. 
 - 내부 애너테이션 타입의 배열을 반환하는 value 메서드를 정의해야 한다.
 
 ```java
@@ -294,7 +293,7 @@ public class Sample4 {
 }
 ```
 
-반복 가능 애너테이션을 여러번 단 다음 isAnnotationPresent로 반복 가능 애너테이션이 달렸는지 검사한다면 "그렇지 않다"라고 알려준다 (컨테이너때문). 그결과 애너테이션을 여러번 단 메서드들을 모두 무시하고 지나친다. 같은 이유 isAnnotationPresent로 컨테이너 애너테이션이 달렸는지 검사한다면 반복 가능 애너테이션을 한번만 단 메서드를 무시하고 지나간다. 그래서 달려있는 수와 상관없이 모두 검사하려면 둘을 따로따로 확인해야 한다.
+반복 가능 애너테이션을 여러번 단 다음 isAnnotationPresent로 반복 가능 애너테이션이 달렸는지 검사한다면 "그렇지 않다"라고 알려준다 (컨테이너때문). 그결과 애너테이션을 여러번 단 메서드들을 모두 무시하고 지나친다. 같은 이유 isAnnotationPresent로 컨테이너 애너테이션이 달렸는지 검사한다면 반복 가능 애너테이션을 한번만 단 메서드를 무시하고 지나간다. 그래서 달려있는 수와 상관없이 모두 검사하려면 둘을 따로따로 확인해야 한다.  <br />
 
 따라서 반복 가능 애너테이션을 다루기 위한 코드는 다음과 같다
 
