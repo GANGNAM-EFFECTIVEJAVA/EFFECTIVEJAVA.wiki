@@ -289,8 +289,6 @@ public class RunTests {
 
 m1, m2, m3 결과를 보자  <br />
 
->>> 사진  <br />
-
 > 해당 예외의 클래스 파일이 컴파일타임에는 존재했으나 런타임에 존재하지 않을 경우 TypeNotPresentException이 발생할 것이다. 
 
 복수개 예외 매개변수로 사용시. 애너테이션.
