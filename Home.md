@@ -48,10 +48,10 @@
 * [[아이템 25-26] @서정호 - 결석자 대체발표](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item25-26)
 
 ## 7주차
-* [[아이템 45] @](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item45)
-* [[아이템 46] @](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item46)
-* [[아이템 47] @](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item47)
-* [[아이템 48-49] @](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item48-49)
+* [[아이템 45] @이세라](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item45)
+* [[아이템 46] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item46)
+* [[아이템 47] @김유철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item47)
+* [[아이템 48-49] @조정우](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item48-49)
 
 
 ## 8주차
