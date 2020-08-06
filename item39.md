@@ -7,12 +7,34 @@
   - 컴파일러에게 코드 작성 문법 에러를 체크하도록 정보를 제공 
   - (예, @Override 재정의 잘됬는지)
   - 소프트웨어 개발 툴이 빌드나 배치시 코드를 자동으로 생성할 수 있도록 정보를 제공
-  - (예, XML 설정 파일을 자동생성하거 배포를 위한 JAR 압축 파일 자동 생성)
+  - (예, **XML 설정 파일**을 자동생성하거 배포를 위한 **JAR 압축 파일** 자동 생성)
   - 실행시(런타임) 특정기능을 실행하도록 정보를 제공
   - (예, 객체가 애플리이션 내부에서 해야할 역할을 정의(서블릿, 컨트롤러 등))
 - 정의>사용>실행
 
 ```java
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface PrintAnnotation{
+    String value() default "-";
+    int number() default 15;
+}
+----------------------------------------
+public class Service {
+    @PrintAnnotation
+    public void m1(){
+        System.out.println("실행중1");
+    }
+    @PrintAnnotation(value="*")
+    public void m2(){
+        System.out.println("실행중2");
+    }
+    @PrintAnnotation(value="#",number=20)
+    public void m3(){
+        System.out.println("실행중3");
+    }
+}
+----------------------------------------
 public class PrintAnnotationExample {
     public static void main(String[] args) throws InvocationTargetException, IllegalAccessException {
         Method[] declaredMethods = Service.class.getDeclaredMethods();
@@ -33,28 +55,6 @@ public class PrintAnnotationExample {
             }
         }
     }
-}
-----------------------------------------
-public class Service {
-    @PrintAnnotation
-    public void m1(){
-        System.out.println("실행중1");
-    }
-    @PrintAnnotation(value="*")
-    public void m2(){
-        System.out.println("실행중2");
-    }
-    @PrintAnnotation(value="#",number=20)
-    public void m3(){
-        System.out.println("실행중3");
-    }
-}
-----------------------------------------
-@Target(ElementType.METHOD)
-@Retention(RetentionPolicy.RUNTIME)
-public @interface PrintAnnotation{
-    String value() default "-";
-    int number() default 15;
 }
 ```
 ![image](https://user-images.githubusercontent.com/49010295/89403004-a7c1af80-d752-11ea-82b9-19ae6478d627.png)
