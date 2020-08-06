@@ -212,17 +212,17 @@ Throwable을 확장한 클래스의 객체를 던지는 즉, 모든 예외(와 �
 // 예외를 던져야만 성공하는 테스트
 public class Sample2 {
     @ExceptionTest(ArithmeticException.class)
-    public static void m1() {  // 성공 
+    public static void m1() {  
         int i = 0;
         i = i / i;
     }
     @ExceptionTest(ArithmeticException.class)
-    public static void m2() {  // 실패 (wrong exception)
+    public static void m2() {  // (wrong exception)
         int[] a = new int[0];
         int i = a[1];
     }
     @ExceptionTest(ArithmeticException.class)
-    public static void m3() { }  // 실패 (no exception)
+    public static void m3() { }  // (no exception)
 }
 ```
 
