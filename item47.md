@@ -10,7 +10,7 @@
 
 자바 8 스트림 개념이 나오고 선택이 복잡한 일이 되었다.
 
-for-each 사용하길 원하는 사용자를 위해 스트림과 반복을 조합하여 API를 만들자. (Stream이 Iterable을 extend 하지 않았기에, for-each로 스트림을 반복할 수 없다.)
+for-each 사용하길 원하는 사용자를 위해 스트림과 반복을 조합하여 API를 만들자. (**Stream이 Iterable을 extend 하지 않았기에, for-each로 스트림을 반복할 수 없다.**)
 
 ```java
 //자바 타입 추론에 의해 컴파일이 되지 않는다.
@@ -19,9 +19,7 @@ for (ProcessHandle ph : ProcessHandle.allProcesses()::iterator) {
 }
 ```
 
-메서드 참조 -> 매개변수화된 Iterable (적절히 형변환해야 한다.)
-
-스트림을 반환하는 allProcesses()를 우회하기 위한 끔찍한 코딩이다.
+메서드 참조 -> 매개변수화된 Iterable (적절히 형변환해야 한다. 아래코드.) 하지만 스트림을 반환하는 allProcesses()를 우회하기 위한 **끔찍한 방법**이다.
 
 ```java
 // Hideous workaround to iterate over a stream
@@ -51,8 +49,9 @@ public class Adapters {
 
 시퀀스 크기 작다면 ArrayList, HashSet이 최선일 수 있고, (메모리 배려) 큰데 표현을 간결하게 만들 수 있으면 전용 컬렉션을 구현하자. 
 
-책 예, **멱집합** {a,b,c}->{{}, {a}, ... {a,b}, ... {a,b,c}}.  
-최고의 선택 : 각 원소 인덱스를 **비트벡터 사용**한다. 왜냐? -> 2의 n승이 멱집합의 개수가 된다. (e.g. {a,b}=2의 2승, {a,b,c}=2의 3승)
+전용 컬렉션 예, **멱집합** {a,b,c}->{{}, {a}, ... {a,b}, ... {a,b,c}}.  
+최고의 선택 : 각 원소 인덱스를 **비트벡터 사용**한다. 왜냐? -> 2의 n승이 멱집합의 개수가 된다. 
+(e.g. {a,b}=2의 2승, {a,b,c}=2의 3승)
 
 ```java
 // 멱집합 = power set
@@ -60,9 +59,9 @@ public class PowerSet {
     // Returns the power set of an input set as custom collection 
     public static final <E> Collection<Set<E>> of(Set<E> s) {
         List<E> src = new ArrayList<>(s);
-        // 컬렉션 제한에 따라 30, 아래 글 참고
+        // int의 MAX는? = 2의 30승
         if (src.size() > 30)
-            throw new IllegalArgumentException("집합에 원소가 너무 많다 " + s);
+            throw new IllegalArgumentException("집합에 원소가 너무 많습니다 " + s);
         return new AbstractList<Set<E>>() {
             // AbstractList 사용시 size, contains 추가 구현
             @Override public int size() {
@@ -105,8 +104,8 @@ public class PowerSet {
 (입력 리스트의 모든 부분리스트를 반환하는) 스트림을 구현해보자.
 
 prefix와 suffix를 예로 들 것이다. 
-{a,b,c} -> a가 들어가는 모드리스트 = 프리픽스
-{a,b,c} -> c가 들어가는 모드리스트 = 서픽스
+{a,b,c} -> a가 들어가는 모든리스트 = 프리픽스
+{a,b,c} -> c가 들어가는 모든리스트 = 서픽스
 
 ```java
 // Two ways to generate a stream of all the sublists of a list 
@@ -147,7 +146,7 @@ public class SubLists {
 //[c]
 ```
 
-`IntStream.range()`, `IntStream.rangeClosed()` : 반환하는 연속된 정숫값들을 매핑해 스트림을 만든다. 추가로 설명하면, 표준 for 반복문의 스트림 버전이라는 것. 취지 비슷.
+`IntStream.range()`, `IntStream.rangeClosed()` : 반환하는 연속된 정숫값들을 매핑해 스트림을 만든다. 표준 for 반복문의 스트림 버전이라는 것. 취지 비슷.
 
 ```java
 // for문이 었다면 이렇게 됐을것
