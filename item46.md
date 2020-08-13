@@ -9,6 +9,6 @@
     forEach 연산은 스트림 계산 결과를 보고할 때만 사용하고, 계산하는데는 사용하지 않는 것이 좋다.
     위에서 말한 순수 함수를 사용하라는 말에 어긋난다.
     
-    Collectors 의 메서드 중 대표적으로 toList, toSet, toMap, groupingBy, joining 이 자주 사용된다.
+    수집기로는 Collectors 의 메서드 중 대표적으로 toList, toSet, toMap, groupingBy, joining 이 자주 사용된다.
     
     https://docs.oracle.com/javase/10/docs/api/java/util/stream/Collectors.html
