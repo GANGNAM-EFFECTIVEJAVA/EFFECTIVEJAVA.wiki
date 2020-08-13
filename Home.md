@@ -55,5 +55,10 @@
 * [[아이템 50-51] @조정우](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item50-51)
 
 ## 8주차
-
+* @고광표 전주 추가 발표
+* [[아이템 52] @서정호](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item52)
+* [[아이템 53-54] @이세라](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item53-54)
+* [[아이템 55] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item55)
+* [[아이템 56] @심승철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item56)
+* [[아이템 57-58] @조정우](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item57-58)
 
