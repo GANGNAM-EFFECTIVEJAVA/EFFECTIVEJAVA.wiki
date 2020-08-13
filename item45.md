@@ -37,7 +37,73 @@ Stream mystream = myList.stream();
 쉽게말해, 종단 연산이 없는 스트림 파이프라인은 아무 일도 일어나지 않는다.
 
 
+Stream 예제 - 아나그램
+```java
+public static void main(String[] args) {
+    File dectionary = new File(args[0]);
+    int minGroupSize = Integer.parseInt(args[1]);
+
+    Map<String, Set<String>> groups = new HashMap<>();
+    try (Scanner s = new Scanner(dectionary)) {
+        while(s.hasNext()) {
+            String word = s.next();
+            groups.computeIfAbsent(alphabetize(word), 
+                                   (unused) -> new TreeSet<>()).add(word);
+        }
+    } catch (FileNotFoundException e) {
+        e.printStackTrace();
+    }
+    
+    for(Set<String> group : groups.values()) { 
+        if(group.size() >= minGroupSize) {
+            System.out.println(group.size() + ": " + group);
+        }
+    }
+}
+
+// staple = aelpst = petals = return aelpst(asc)
+private static String alphabetize(String s) {
+    char[] a = s.toCharArray();
+    Arrays.sort(a);
+    return new String(a);
+}
+```
+* computeIfAbsent : 맵 안에 키가 있는지 찾은 다음, 있으면 단순히 그 키에 매핑된 값을 반환한다.
 
 
+#### Stream을 과도하게 사용한 경우
+```java
+public static void main(String[] args) throws IOException {
+    File dectionary = new File(args[0]);
+    int minGroupSize = Integer.parseInt(args[1]);
 
+    try(Stream<String> words = Files.lines(dectionary.toPath())) {
+        words.collect(
+            groupingBy(word -> word.chars().sorted()
+                       .collect(StringBuilder::new,
+                                (sb, c) -> sb.append((char) c),
+                                StringBuilder::append).toString()))
+            .values().stream()
+            .filter(group -> group.size() >= minGroupSize)
+            .map(group -> group.size() + ": " + group)
+            .forEach(System.out::println);
+    }
+}
+```
+
+#### Stream을 적절하게 사용한 코드
+```java
+public static void main(String[] args) throws IOException {
+    File dectionary = new File(args[0]);
+    int minGroupSize = Integer.parseInt(args[1]);
+
+    try(Stream<String> words = Files.lines(dectionary.toPath())) {
+        words.collect(groupingBy(word -> alphabetize(word)))
+            .values().stream()
+            .filter(group -> group.size() >= minGroupSize)
+            .forEach(group -> System.out.println(group.size() + ": " + group));
+    }
+}
+```
+* 연산에 적절한 이름을 지어 주고 도우미 메서드를 적정히 활용하는 것은 일반 반복코드보다 스트림 파이프라인에서 훨씬 크다
 
