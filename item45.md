@@ -107,3 +107,68 @@ public static void main(String[] args) throws IOException {
 ```
 * 연산에 적절한 이름을 지어 주고 도우미 메서드를 적정히 활용하는 것은 일반 반복코드보다 스트림 파이프라인에서 훨씬 크다
 
+### 코드블럭 vs 람다
+* 코드블럭에서는 범위 안의 지역변수를 읽고 수정할 수 있다.
+* 람다에서는 final이거나 사실상 final인 변수만 읽을 수 있다. (캡처) 지역 변수를 수정하는 것은 불가능하다.
+* 코드 블럭에서는 return을 이용해 메서드를 빠져나갈 수 있다.
+* 코드 블럭에서는 break, continue문을 통해 블럭 바깥의 반복문을 종료 할 수 있다.
+* 메서드 선언에 명시된 예외(Exception)을 던질 수 있다.
+* 하지만 람다로는 모든 것이 불가능하다.
+
+### 스트림이 적합한 경우
+* 원소들의 시퀀스를 일관되게 변환한다.
+* 원소들의 시퀀스를 필터링한다.
+* 원소들의 시퀀스를 하나의 연산을 사용해 결합한다. (더하기, 연결하기, 최소값 등..)
+* 원소들의 시퀀스를 컬렉션에 모은다
+* 원소들의 시퀀스에서 특정 조건을 만족하는 원소를 찾는다.
+
+### 메르센 소수 출력하기
+```java
+static Stream<BigInteger> primes() {
+    return Stream.iterator(TWO, BigInteger::nextProbablePrime); //nextProbablePrime() : 현재 숫자의 다음 소수값을 반환하는 함수
+}
+```
+* 무한 스트림을 반환하는 메서드
+* 종단 연산이 없기 때문에 실행되지는 않음
+```java
+//iterator 사용 예시
+Stream<Integer> iteratedStream = 
+  Stream.iterate(30, n -> n + 2).limit(5); // [30, 32, 34, 36, 38]
+```
+
+```java
+// 메르센 소수를 20개를 출력하는
+public static void main(String[] args) {
+    primes().map(p -> TWO.pow(p.intValueExact().subtract(ONE)))
+            .filter(mersenne -> mersenne.isProbablePrime(50))
+            .limit(20)
+            .forEach(System.out::println);
+}
+```
+
+### 데카르트 곱을 반복하는 것을 이용한 것
+```java
+private static List<Card> newDeck() {
+    List<Card> result = new ArrayList<>();
+    for(Suit suit : Suit.values()) //무늬
+        for(Rank rank : Rank.values()) //숫자
+            result.add(new Card(suit, rank));
+    return result;
+}
+```
+* 카드는 숫자(rank)와 무늬(suit)를 묶은 불변 값 클래스이거 숫자와 무늬는 열거타입이다.
+* for-each를 통해 스트림을 모르는 개발자라도 쉽게 알아 볼 수 있음
+```java
+private static List<Card> newDeck() {
+    return Stream.of(Suit.values())
+    .flatMap(suit -> Stream.of(Rank.values())
+                      .map(rank -> new Card(suit, rank)))
+    .collect(toList());
+}
+```
+* Stream을 중첩하여 만든 코드
+
+## 요약
+* 스트림과 함수형 프로그래밍에 익숙한 프로그래머라면 스트림방식이 좀 더 명확하다
+* 스트림을 사용할 때가 있고, 반복을 사용할 때가 있다.
+* 스트림과 반복 중 어느 쪽이 나은지 확신하기 어렵다면 둘 다 해보고 더 나은 쪽을 택하는 것이 좋다.
