@@ -128,6 +128,7 @@ public void popAll(Collection<? super E> dst) {
 }
 ```
 - popAll 메서드의 매개변수 타입은 E의 컬렉션이 아니라 E의 상위 타입인 Collection 이라고 선언
+![](https://user-images.githubusercontent.com/5352548/90752914-efc80100-e312-11ea-9c4f-9e421823a118.png)
 
 ##PECS
 - Producer-Extends-Consumer-Super...
@@ -209,6 +210,7 @@ public static void swap(List<?> list, int i, int j) {
 }
 ```
 - 방금 꺼낸 원소를 리스트에 다시 넣을 수 없어서 에러가 발생하는데 그 이유는 `List<?>에는 null 외에는 어떤 값도 넣을 수 없기 때문
+![](https://user-images.githubusercontent.com/5352548/90753661-d4a9c100-e313-11ea-884b-285b8eba85d1.png)
 
 ```java
 class swapTest {
