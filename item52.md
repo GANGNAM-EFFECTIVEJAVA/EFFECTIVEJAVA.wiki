@@ -2,7 +2,7 @@
 
 ### 용어 정리
 * 재정의(overload)
-* 다중정의(overrid)
+* 다중정의(override)
 
 ### 오류가 있는 코드
 ```java
