@@ -257,7 +257,7 @@ public @interface ExceptionTest{
     - 상세한 검색 알고리즘은 자바독 참조 지침(The Javadoc Reference Guide) (Javadoc-ref)을 참고하자
     <br />
     
-- `{@inheritDoc} 태그`를 사용해 사용해 상위 타입의 문서화 주석 일부를 `상속` 가능
+- `{@inheritDoc} 태그`를 사용해 상위 타입의 문서화 주석 일부를 `상속` 가능
     - 클래스는 자신이 구현한 인터페이스의 문서화 주석을 (복붙없이) 재사용할 수 있다는 뜻
     - 이 기능으로 거의 똑같은 문서화 주석 여러 개를 `유지보수하는 부담을 줄일 수 있다.` (but 사용하기 까다롭고 제약이 좀 있다.)
     - 자세한 내용은 오라클 공식 문서를 참조하자 <br /> https://docs.oracle.com/javase/6/docs/technotes/tools/solaris/javadoc.html#inheritingcomments
