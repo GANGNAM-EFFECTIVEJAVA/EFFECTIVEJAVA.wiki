@@ -69,3 +69,10 @@
 * [[아이템 65-66] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/Item65-66)
 * [[아이템 67-68] @심승철](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/Item67-68)
 
+## 10주차
+* [[아이템 69-70] @조정우](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/Item69-70)
+* [[아이템 71-72] @고광표](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/Item71-72)
+* [[아이템 73-74] @서정호](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/Item73-74)
+* [[아이템 75-76] @이세라](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/Item75-76)
+* [[아이템 77-78] @오성록](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/Item77-78)
+
